@@ -2,6 +2,7 @@ import { Client, Collection, Interaction } from "discord.js";
 import { logger } from "../utils/logger";
 import { PANEL_APPROVE_PREFIX, PANEL_REJECT_PREFIX } from "../events/messageCreate";
 import { PANEL_REJECT_REASON_PREFIX, handleApprovalButton, handleRejectReasonSelect } from "../interactions/approvalPanel";
+import { LEADERBOARD_NAV_PREFIX, handleLeaderboardNavButton } from "../interactions/leaderboardPanel";
 
 export interface SlashCommand {
   data: { name: string };
@@ -30,6 +31,11 @@ export function registerInteractionCreateEvent(
           interaction.customId.startsWith(PANEL_REJECT_PREFIX)
         ) {
           await handleApprovalButton(interaction);
+          return;
+        }
+
+        if (interaction.customId.startsWith(LEADERBOARD_NAV_PREFIX)) {
+          await handleLeaderboardNavButton(interaction);
           return;
         }
       }

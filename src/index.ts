@@ -9,6 +9,7 @@ import * as merits from "./commands/merits";
 import * as setmerit from "./commands/setmerit";
 import * as addmerit from "./commands/addmerit";
 import * as leaderboards from "./commands/leaderboards";
+import * as reset from "./commands/reset";
 
 const client = new Client({
   intents: [
@@ -25,6 +26,7 @@ commands.set(merits.data.name, merits);
 commands.set(setmerit.data.name, setmerit);
 commands.set(addmerit.data.name, addmerit);
 commands.set(leaderboards.data.name, leaderboards);
+commands.set(reset.data.name, reset);
 
 registerReadyEvent(client);
 registerInteractionCreateEvent(client, commands);

@@ -198,6 +198,82 @@ class DatabaseService {
     return (data as UserRecord[]) ?? [];
   }
 
+  /**
+   * Permanently erases ALL merit data: every submission, every transaction,
+   * and every user row (which also wipes everyone's merit totals).
+   * Deletes in FK-safe order: merit_submissions references merit_transactions,
+   * so submissions must go first, then transactions, then users.
+   * This is irreversible — callers are responsible for gating access to it.
+   */
+  async resetAllMerits(): Promise<{
+    usersDeleted: number;
+    transactionsDeleted: number;
+    submissionsDeleted: number;
+  }> {
+    const { error: submissionsError, count: submissionsDeleted } = await this.client
+      .from("merit_submissions")
+      .delete({ count: "exact" })
+      .not("id", "is", null);
+
+    if (submissionsError) {
+      logger.error("resetAllMerits failed while deleting merit_submissions", submissionsError);
+      throw new Error(
+        `Database error while resetting merit submissions: ${submissionsError.message}`
+      );
+    }
+
+    const { error: transactionsError, count: transactionsDeleted } = await this.client
+      .from("merit_transactions")
+      .delete({ count: "exact" })
+      .not("id", "is", null);
+
+    if (transactionsError) {
+      logger.error("resetAllMerits failed while deleting merit_transactions", transactionsError);
+      throw new Error(
+        `Database error while resetting merit transactions: ${transactionsError.message}`
+      );
+    }
+
+    const { error: usersError, count: usersDeleted } = await this.client
+      .from("users")
+      .delete({ count: "exact" })
+      .not("id", "is", null);
+
+    if (usersError) {
+      logger.error("resetAllMerits failed while deleting users", usersError);
+      throw new Error(`Database error while resetting users: ${usersError.message}`);
+    }
+
+    return {
+      usersDeleted: usersDeleted ?? 0,
+      transactionsDeleted: transactionsDeleted ?? 0,
+      submissionsDeleted: submissionsDeleted ?? 0,
+    };
+  }
+
+  /**
+   * Fetches one page of the leaderboard plus the total number of ranked users,
+   * so callers can build pagination (prev/next) controls around it.
+   */
+  async getLeaderboardPage(
+    pageSize = 10,
+    offset = 0
+  ): Promise<{ users: UserRecord[]; totalCount: number }> {
+    const { data, error, count } = await this.client
+      .from("users")
+      .select("*", { count: "exact" })
+      .order("total_merits", { ascending: false })
+      .order("created_at", { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      logger.error("getLeaderboardPage failed", error, { pageSize, offset });
+      throw new Error(`Database error while fetching leaderboard: ${error.message}`);
+    }
+
+    return { users: (data as UserRecord[]) ?? [], totalCount: count ?? 0 };
+  }
+
   async getRecentTransactions(
     discordUserId: string,
     limit = 10
