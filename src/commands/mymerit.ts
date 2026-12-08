@@ -11,7 +11,7 @@ export const data = new SlashCommandBuilder()
   .setDescription("View your own merit total and recent transactions.");
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
-  await interaction.deferReply({ ephemeral: true });
+  await interaction.deferReply();
 
   try {
     const userRecord = await databaseService.getUser(interaction.user.id);
