@@ -13,6 +13,7 @@ const REPORT_CHANNELS: Record<string, keyof typeof MERIT_VALUES> = {
   [config.arrestReportChannelId]: "arrest_report",
   [config.timeInTimeoutChannelId]: "time_in_out",
   [config.activityReportChannelId]: "activity_report",
+  [config.vehicleMaintenanceChannelId]: "vehicle_maintenance",
 };
 
 export const PANEL_APPROVE_PREFIX = "panel_approve_";

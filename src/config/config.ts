@@ -42,6 +42,7 @@ export const config = {
   arrestReportChannelId: required("ARREST_REPORT_CHANNEL_ID"),
   timeInTimeoutChannelId: required("TIME_IN_TIMEOUT_CHANNEL_ID"),
   activityReportChannelId: required("ACTIVITY_REPORT_CHANNEL_ID"),
+  vehicleMaintenanceChannelId: required("VEHICLE_MAINTENANCE_CHANNEL_ID"),
 
   enableAutoChannelMerits: optionalBool("ENABLE_AUTO_CHANNEL_MERITS", false),
   meritRequireApproval: optionalBool("MERIT_REQUIRE_APPROVAL", false),
@@ -54,6 +55,7 @@ export const MERIT_VALUES = {
   time_in_out: 2,
   arrest_report: 3,
   activity_report: 5,
+  vehicle_maintenance: 1,
 } as const;
 
 export const MERIT_REASONS = {
@@ -62,6 +64,7 @@ export const MERIT_REASONS = {
   activity_report: "Activity Report",
   manual: "Manual Merit",
   manual_adjustment: "Manual Merit Adjustment",
+  vehicle_maintenance: "Vehicle Maintenance",
   manual_set: "Manual Merit Set",
 } as const;
 

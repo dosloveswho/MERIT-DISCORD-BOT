@@ -2,7 +2,7 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { config, SUPABASE_STORAGE_BUCKET } from "../config/config";
 import { logger } from "../utils/logger";
 
-export type ReportType = "time_in_out" | "arrest_report" | "activity_report";
+export type ReportType = "time_in_out" | "arrest_report" | "activity_report" | "vehicle_maintenance";
 export type SubmissionStatus =
   | "pending"
   | "proof_uploaded"

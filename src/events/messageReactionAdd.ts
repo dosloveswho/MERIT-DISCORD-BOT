@@ -20,6 +20,7 @@ export function registerReactionChannels() {
   REPORT_CHANNELS[config.arrestReportChannelId] = "arrest_report";
   REPORT_CHANNELS[config.timeInTimeoutChannelId] = "time_in_out";
   REPORT_CHANNELS[config.activityReportChannelId] = "activity_report";
+  REPORT_CHANNELS[config.vehicleMaintenanceChannelId] = "vehicle_maintenance";
 }
 
 export async function handleMessageReactionAdd(
