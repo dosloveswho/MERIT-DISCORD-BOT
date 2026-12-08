@@ -40,6 +40,7 @@ const setmerit = __importStar(require("./commands/setmerit"));
 const addmerit = __importStar(require("./commands/addmerit"));
 const leaderboards = __importStar(require("./commands/leaderboards"));
 const reset = __importStar(require("./commands/reset"));
+const mymerit = __importStar(require("./commands/mymerit"));
 const logger_1 = require("./utils/logger");
 const commands = [
     merits.data.toJSON(),
@@ -47,6 +48,7 @@ const commands = [
     addmerit.data.toJSON(),
     leaderboards.data.toJSON(),
     reset.data.toJSON(),
+    mymerit.data.toJSON(),
 ];
 const rest = new discord_js_1.REST({ version: "10" }).setToken(config_1.config.discordToken);
 async function main() {

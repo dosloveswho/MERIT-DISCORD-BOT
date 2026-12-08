@@ -44,6 +44,7 @@ const setmerit = __importStar(require("./commands/setmerit"));
 const addmerit = __importStar(require("./commands/addmerit"));
 const leaderboards = __importStar(require("./commands/leaderboards"));
 const reset = __importStar(require("./commands/reset"));
+const mymerit = __importStar(require("./commands/mymerit"));
 const client = new discord_js_1.Client({
     intents: [
         discord_js_1.GatewayIntentBits.Guilds,
@@ -59,6 +60,7 @@ commands.set(setmerit.data.name, setmerit);
 commands.set(addmerit.data.name, addmerit);
 commands.set(leaderboards.data.name, leaderboards);
 commands.set(reset.data.name, reset);
+commands.set(mymerit.data.name, mymerit);
 (0, ready_1.registerReadyEvent)(client);
 (0, interactionCreate_1.registerInteractionCreateEvent)(client, commands);
 client.on("messageCreate", (message) => {

@@ -5,6 +5,7 @@ import * as setmerit from "./commands/setmerit";
 import * as addmerit from "./commands/addmerit";
 import * as leaderboards from "./commands/leaderboards";
 import * as reset from "./commands/reset";
+import * as mymerit from "./commands/mymerit";
 import { logger } from "./utils/logger";
 
 const commands = [
@@ -13,6 +14,7 @@ const commands = [
   addmerit.data.toJSON(),
   leaderboards.data.toJSON(),
   reset.data.toJSON(),
+  mymerit.data.toJSON(),
 ];
 
 const rest = new REST({ version: "10" }).setToken(config.discordToken);
