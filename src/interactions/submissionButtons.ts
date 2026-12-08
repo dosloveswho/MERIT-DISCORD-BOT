@@ -23,12 +23,14 @@ const REPORT_TYPE_LABELS: Record<ReportType, string> = {
   time_in_out: "Time In/Out",
   arrest_report: "Arrest Report",
   activity_report: "Activity Report",
+  vehicle_maintenance: "Vehicle Maintenance",
 };
 
 const MERIT_AMOUNTS: Record<ReportType, number> = {
   time_in_out: 2,
   arrest_report: 3,
   activity_report: 5,
+  vehicle_maintenance: 1,
 };
 
 function detailsForSubmission(sub: MeritSubmissionRecord): Record<string, string> {

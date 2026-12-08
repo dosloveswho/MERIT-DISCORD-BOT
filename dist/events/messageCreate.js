@@ -18,9 +18,12 @@ async function handleMessageCreate(client, message) {
         return;
     if (!message.guild)
         return;
+    logger_1.logger.info("messageCreate fired", { channelId: message.channelId, attachments: message.attachments.size });
     const reportType = REPORT_CHANNELS[message.channelId];
-    if (!reportType)
+    if (!reportType) {
+        logger_1.logger.info("Channel not in REPORT_CHANNELS, ignoring", { channelId: message.channelId });
         return;
+    }
     if (message.attachments.size === 0)
         return;
     const hasImage = message.attachments.some(a => a.contentType?.startsWith("image/"));

@@ -7,6 +7,7 @@ const REPORT_TYPE_LABELS: Record<ReportType, string> = {
   time_in_out: "Time In/Out",
   arrest_report: "Arrest Report",
   activity_report: "Activity Report",
+  vehicle_maintenance: "Vehicle Maintenance",
 };
 
 export interface SubmissionLogFields {

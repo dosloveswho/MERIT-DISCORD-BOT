@@ -218,10 +218,27 @@ export async function handleMeritReportButton(interaction: ButtonInteraction): P
 // etc.) the bot simply posts a fresh one without erroring.
 // ---------------------------------------------------------------------
 
+function buildVehicleMaintenancePanel() {
+  const embed = new EmbedBuilder()
+    .setColor(0x2ecc71)
+    .setTitle("🚗 Vehicle Maintenance Report")
+    .setDescription(
+      "Submit a vehicle maintenance report to earn **+1 merit**.\n\n" +
+      "Post a screenshot or photo of the completed maintenance as proof."
+    )
+    .addFields({ name: "Merit Value", value: "+1", inline: true })
+    .setTimestamp();
+
+  const row = new ActionRowBuilder<ButtonBuilder>();
+
+  return { embeds: [embed], components: [row] };
+}
+
 const PANEL_BUILDERS: Record<ReportType, () => ReturnType<typeof buildTimeInOutPanel>> = {
   time_in_out: buildTimeInOutPanel,
   arrest_report: buildArrestReportPanel,
   activity_report: buildActivityReportPanel,
+  vehicle_maintenance: buildVehicleMaintenancePanel,
 };
 
 function panelStateKey(reportType: ReportType): string {

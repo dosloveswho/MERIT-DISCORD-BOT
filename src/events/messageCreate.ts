@@ -23,8 +23,13 @@ export async function handleMessageCreate(client: Client, message: Message): Pro
   if (message.author.bot) return;
   if (!message.guild) return;
 
+  logger.info("messageCreate fired", { channelId: message.channelId, attachments: message.attachments.size });
+
   const reportType = REPORT_CHANNELS[message.channelId];
-  if (!reportType) return;
+  if (!reportType) {
+    logger.info("Channel not in REPORT_CHANNELS, ignoring", { channelId: message.channelId });
+    return;
+  }
 
   if (message.attachments.size === 0) return;
 
