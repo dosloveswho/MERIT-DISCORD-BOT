@@ -35,6 +35,7 @@ export const config = {
   timeInOutSubmissionChannelId: required("TIME_IN_OUT_SUBMISSION_CHANNEL_ID"),
   arrestReportSubmissionChannelId: required("ARREST_REPORT_SUBMISSION_CHANNEL_ID"),
   activityReportSubmissionChannelId: required("ACTIVITY_REPORT_SUBMISSION_CHANNEL_ID"),
+  vehicleMaintenanceSubmissionChannelId: required("VEHICLE_MAINTENANCE_SUBMISSION_CHANNEL_ID"),
 
   meritLogChannelId: required("MERIT_LOG_CHANNEL_ID"),
   meritManagerRoleId: required("MERIT_MANAGER_ROLE_ID"),

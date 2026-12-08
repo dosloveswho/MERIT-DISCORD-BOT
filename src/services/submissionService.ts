@@ -14,12 +14,14 @@ const REPORT_TYPE_LABELS: Record<ReportType, string> = {
   time_in_out: "Time In/Out",
   arrest_report: "Arrest Report",
   activity_report: "Activity Report",
+  vehicle_maintenance: "Vehicle Maintenance",
 };
 
 const MERIT_AMOUNTS: Record<ReportType, number> = {
   time_in_out: 2,
   arrest_report: 3,
   activity_report: 5,
+  vehicle_maintenance: 1,
 };
 
 // In-memory registry of active proof-collection timers, keyed by submission
@@ -62,6 +64,7 @@ const SUBMISSION_CHANNEL_BY_REPORT_TYPE: Record<ReportType, () => string> = {
   time_in_out: () => config.timeInOutSubmissionChannelId,
   arrest_report: () => config.arrestReportSubmissionChannelId,
   activity_report: () => config.activityReportSubmissionChannelId,
+  vehicle_maintenance: () => config.vehicleMaintenanceSubmissionChannelId,
 };
 
 export async function createSubmissionThread(
